@@ -1,0 +1,16 @@
+# Core desktop shell & async utilities
+pywebview==5.3.2
+aiofiles==24.1.0
+
+# USB / Serial / Windows hardware enumeration
+pyserial==3.5
+pyusb==1.2.1
+WMI==1.5.1; sys_platform == "win32"
+pywin32==308; sys_platform == "win32"
+
+# Packaging (optional, for building Windows EXE)
+pyinstaller==6.11.1
+
+# Optional external Python protocol suites (install separately if needed):
+# pip install git+https://github.com/bkerler/mtkclient.git
+# pip install git+https://github.com/bkerler/edl.git
