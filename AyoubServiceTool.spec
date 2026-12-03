@@ -1,9 +1,37 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all
+import sys
+from pathlib import Path
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
-datas = [('frontend', 'frontend'), ('assets', 'assets'), ('tools', 'tools')]
+ROOT_DIR = str(Path(SPECPATH).resolve())
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+datas = [
+    (str(Path(ROOT_DIR) / 'frontend'), 'frontend'),
+    (str(Path(ROOT_DIR) / 'assets'), 'assets'),
+    (str(Path(ROOT_DIR) / 'tools'), 'tools'),
+]
 binaries = []
 hiddenimports = [
+    'backend',
+    'backend.adb_module',
+    'backend.approval_tokens',
+    'backend.bridge',
+    'backend.device_safety',
+    'backend.diagnostics_module',
+    'backend.huawei_module',
+    'backend.input_security',
+    'backend.legal_gate',
+    'backend.localization_module',
+    'backend.mtk_module',
+    'backend.port_scanner',
+    'backend.qualcomm_module',
+    'backend.runner',
+    'backend.samsung_module',
+    'backend.security_logging',
+    'backend.spd_module',
+    'backend.tools_health',
     'webview',
     'webview.platforms.edgechromium',
     'webview.platforms.winforms',
@@ -18,6 +46,11 @@ hiddenimports = [
     'wmi',
 ]
 
+try:
+    hiddenimports += collect_submodules('backend')
+except Exception:
+    pass
+
 for pkg in ('webview', 'clr_loader', 'pythonnet'):
     try:
         p_datas, p_bins, p_hidden = collect_all(pkg)
@@ -27,9 +60,11 @@ for pkg in ('webview', 'clr_loader', 'pythonnet'):
     except Exception:
         pass
 
+hiddenimports = sorted(set(hiddenimports))
+
 a = Analysis(
-    ['main.py'],
-    pathex=[],
+    [str(Path(ROOT_DIR) / 'main.py')],
+    pathex=[ROOT_DIR],
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
@@ -51,6 +86,6 @@ exe = EXE(
     strip=False,
     upx=False,
     console=False,
-    icon='assets/ak_logo.ico',
-    version='version_info.txt',
+    icon=str(Path(ROOT_DIR) / 'assets' / 'ak_logo.ico'),
+    version=str(Path(ROOT_DIR) / 'version_info.txt'),
 )
