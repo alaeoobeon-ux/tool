@@ -5,3 +5,4 @@ dist/
 captures/
 backups/
 .venv/
+release/

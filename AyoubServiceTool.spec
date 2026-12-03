@@ -36,16 +36,21 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['tkinter', 'pytest'],
     noarchive=False,
 )
 pyz = PYZ(a.pure)
 exe = EXE(
-    pyz, a.scripts, a.binaries, a.datas, [],
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
     name='Ayoub_Service_Tool',
     debug=False,
     strip=False,
     upx=False,
     console=False,
     icon='assets/ak_logo.ico',
+    version='version_info.txt',
 )
